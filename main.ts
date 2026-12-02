@@ -1,16 +1,21 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Rainbow Garden (Kebun Pelangi) — a complete original gardening game, built for the
+// make.fun bounty "Make the best gardening game" (best-gardening-game-20261201-2200).
+// The game itself lives in game/: a 6x4 garden grid with 5 crops (Carrot, Tomato,
+// Strawberry, Sunflower, Pumpkin), each with its own growth time, price and favourite
+// season, plus watering, harvesting for coins, a seed inventory, a harvest basket,
+// a 28-day season calendar, weather (sun, rain, storm), weeds and withering, day
+// summaries and WebAudio sound effects. It plays offline in a desktop browser from
+// static files only: game/index.html and its ES modules, no library, no network.
+// This program hands the entry in: it copies game/ and screenshots/ from beside
+// this file to /output and writes /output/dossier.json, the summary the judge
+// reads, with the vendored make.fun library.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+
+// The name of the game this entry hands in, used in the dossier run below.
+const GAME_NAME = 'Rainbow Garden';
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
@@ -21,6 +26,7 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+void GAME_NAME; // The dossier is built from game/ and screenshots/ below; the name travels in the README badges.
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
